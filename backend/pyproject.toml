@@ -1,0 +1,22 @@
+[tool.poetry]
+name = "quickmail-backend"
+version = "0.1.0"
+description = "Backend service for QuickMail (FastAPI auth)"
+authors = ["Ale.CA <aleca0666co@gmail.com>"]
+
+[tool.poetry.dependencies]
+python = "3.12.11"
+fastapi = "0.95.2"
+uvicorn = {version = "0.22.0", extras = ["standard"]}
+SQLAlchemy = "1.4.52"
+psycopg2-binary = "2.9.6"
+python-jose = "3.3.0"
+bcrypt = "4.0.1"
+python-dotenv = "1.0.0"
+
+[tool.poetry.dev-dependencies]
+pytest = "^7.0"
+
+[build-system]
+requires = ["poetry-core>=1.0.0"]
+build-backend = "poetry.core.masonry.api"

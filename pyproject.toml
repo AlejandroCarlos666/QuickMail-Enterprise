@@ -1,0 +1,17 @@
+[project]
+name = "quickmail"
+version = "0.1.0"
+description = "QuickMail is a lightweight and fast messaging platform that enables secure user authentication and simple message exchange between registered users."
+authors = [
+    {name = "Ale.CA",email = "aleca0666co@gmail.com"}
+]
+license = {text = "MIT"}
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+]
+
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"
