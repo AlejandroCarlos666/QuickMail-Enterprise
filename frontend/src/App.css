@@ -1,0 +1,35 @@
+:root {
+  --text-primary: #1a1a1a;      /* Negro suave, ideal para títulos */
+  --text-secondary: #4a4a4a;    /* Gris elegante para subtítulos */
+  --text-accent: #ff6b35;       /* Naranja vibrante para destacar */
+  --text-info: #0077ff;         /* Azul moderno para enlaces */
+  --text-success: #2ecc71;      /* Verde limpio para mensajes positivos */
+  --text-warning: #f1c40f;      /* Amarillo cálido para avisos */
+  --text-danger: #e74c3c;       /* Rojo profesional para errores */
+}
+
+
+
+.app-container {
+  font-family: Arial, sans-serif;
+  max-width: 65vw;
+  min-height: 40vh;
+  margin: 10% auto;
+  padding: 0 1rem;
+  text-wrap: balance;
+    
+}
+
+.app-container h1 {
+  text-align: center;
+  margin-bottom: 2rem;
+  
+  font-size: clamp(1.5rem, 4.5vw, 3rem);
+  color: var(--text-primary);
+
+}
+.app-footer {
+  margin-top: 2rem;
+  font-size: 12px;
+  color: #666;
+}
