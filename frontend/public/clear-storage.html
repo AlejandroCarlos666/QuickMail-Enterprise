@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Limpiar Storage - QuickMail</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        .container {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            text-align: center;
+            max-width: 400px;
+        }
+        h1 {
+            color: #333;
+            margin-bottom: 1rem;
+        }
+        p {
+            color: #666;
+            margin-bottom: 1.5rem;
+        }
+        button {
+            background: #007bff;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+            margin: 0.5rem;
+            transition: background 0.2s;
+        }
+        button:hover {
+            background: #0056b3;
+        }
+        .success {
+            background: #28a745;
+            padding: 1rem;
+            border-radius: 6px;
+            color: white;
+            margin-top: 1rem;
+            display: none;
+        }
+        .info {
+            background: #f8f9fa;
+            padding: 1rem;
+            border-radius: 6px;
+            margin-top: 1rem;
+            font-size: 14px;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🧹 Limpiar Storage</h1>
+        <p>Si tienes problemas con tokens inválidos o la página se queda cargando, limpia el localStorage.</p>
+        
+        <button onclick="clearStorage()">Limpiar localStorage</button>
+        <button onclick="goToApp()">Ir a la App</button>
+        
+        <div id="success" class="success">
+            ✅ localStorage limpiado exitosamente!
+        </div>
+        
+        <div class="info">
+            <strong>Datos actuales:</strong><br>
+            <div id="current-data"></div>
+        </div>
+    </div>
+
+    <script>
+        function showCurrentData() {
+            const token = localStorage.getItem('access_token');
+            const username = localStorage.getItem('username');
+            const dataDiv = document.getElementById('current-data');
+            
+            if (token || username) {
+                dataDiv.innerHTML = `
+                    Token: ${token ? '✓ Presente' : '✗ No presente'}<br>
+                    Username: ${username || '✗ No presente'}
+                `;
+            } else {
+                dataDiv.innerHTML = 'No hay datos guardados';
+            }
+        }
+
+        function clearStorage() {
+            localStorage.clear();
+            document.getElementById('success').style.display = 'block';
+            showCurrentData();
+            setTimeout(() => {
+                document.getElementById('success').style.display = 'none';
+            }, 3000);
+        }
+
+        function goToApp() {
+            window.location.href = '/';
+        }
+
+        // Mostrar datos al cargar
+        showCurrentData();
+    </script>
+</body>
+</html>

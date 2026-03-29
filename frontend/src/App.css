@@ -8,28 +8,47 @@
   --text-danger: #e74c3c;       /* Rojo profesional para errores */
 }
 
+* {
+  box-sizing: border-box;
+}
 
+body {
+  margin: 0;
+  padding: 0;
+}
+
+
+.app-generally {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
 
 .app-container {
   font-family: Arial, sans-serif;
-  max-width: 65vw;
-  min-height: 40vh;
-  margin: 10% auto;
-  padding: 0 1rem;
-  text-wrap: balance;
-    
+  width: 100%;
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
 }
 
-.app-container h1 {
+/* Auth page specific styles */
+.app-container > h1 {
   text-align: center;
-  margin-bottom: 2rem;
-  
-  font-size: clamp(1.5rem, 4.5vw, 3rem);
+  margin: 2rem auto;
+  padding: 0 1rem;
+  font-size: clamp(1.5rem, 4.5rem, 3rem);
   color: var(--text-primary);
-
 }
+
 .app-footer {
   margin-top: 2rem;
+  padding: 1rem;
   font-size: 12px;
   color: #666;
+  text-align: center;
 }

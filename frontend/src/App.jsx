@@ -1,23 +1,82 @@
-import React, { useState } from 'react'
+import React, { useState, useEffect } from 'react'
+import { Routes, Route, Navigate, useNavigate } from 'react-router-dom'
 import Login from './components/Login'
 import Register from './components/Register'
+import ChatPage from './components/ChatPage'
 import './App.css'
 
 export default function App() {
   const [accessToken, setAccessToken] = useState(null)
   const [username, setUsername] = useState(null)
-  const [view, setView] = useState('login') // 'login' o 'register'
+  const navigate = useNavigate()
+
+  useEffect(() => {
+    const storedToken = localStorage.getItem('access_token')
+    const storedUsername = localStorage.getItem('username')
+    if (storedToken && storedUsername) {
+      setAccessToken(storedToken)
+      setUsername(storedUsername)
+    }
+  }, [])
 
   const handleLogin = (token, user) => {
     setAccessToken(token)
     setUsername(user)
+    localStorage.setItem('access_token', token)
+    localStorage.setItem('username', user)
+    navigate('/chats')
   }
 
   const handleLogout = () => {
     setAccessToken(null)
     setUsername(null)
-    setView('login')
+    localStorage.removeItem('access_token')
+    localStorage.removeItem('username')
+    navigate('/')
   }
+
+  return (
+    <div className="app-container">
+      <Routes>
+        <Route
+          path="/"
+          element={
+            accessToken ? (
+              <Navigate to="/chats" replace />
+            ) : (
+              <AuthPage
+                onLogin={handleLogin}
+                username={username}
+                accessToken={accessToken}
+              />
+            )
+          }
+        />
+        <Route
+          path="/chats"
+          element={
+            accessToken ? (
+              <ChatPage
+                username={username}
+                token={accessToken}
+                onLogout={handleLogout}
+              />
+            ) : (
+              <Navigate to="/" replace />
+            )
+          }
+        />
+        <Route
+          path="*"
+          element={<Navigate to="/" replace />}
+        />
+      </Routes>
+    </div>
+  )
+}
+
+function AuthPage({ onLogin, username, accessToken }) {
+  const [view, setView] = useState('login')
 
   const handleGoToRegister = () => {
     setView('register')
@@ -28,22 +87,22 @@ export default function App() {
   }
 
   return (
-    <div className="app-container">
-      <h1>Bienvenidos a nuestros servicios </h1>
+    <div className="app-generally" >
+      <h1>Bienvenidos a QuickMail</h1>
 
-      {accessToken ? (
+      {view === 'login' ? (
         <div>
-          <p>Bienvenido <strong>{username}</strong></p>
-          <p style={{ wordBreak: 'break-word' }}>Token: {accessToken}</p>
-          <button onClick={handleLogout}>Cerrar sesión</button>
-        </div>
-      ) : view === 'login' ? (
-        <div>
-          <Login onLogin={data => handleLogin(data.access_token, data.username || 'unknown')} onGoToRegister={handleGoToRegister} />
+          <Login
+            onLogin={(token, user) => onLogin(token, user)}
+            onGoToRegister={handleGoToRegister}
+          />
         </div>
       ) : (
         <div>
-          <Register onRegisterSuccess={handleGoToLogin} onGoToLogin={handleGoToLogin} />
+          <Register
+            onRegisterSuccess={handleGoToLogin}
+            onGoToLogin={handleGoToLogin}
+          />
         </div>
       )}
 

@@ -16,3 +16,12 @@ export async function refresh(refresh_token){
   const res = await axios.post(`${API}/refresh`, {refresh_token})
   return res.data
 }
+
+export async function get(token){
+  const res = await axios.get(`${API}/me`, {
+    headers: {
+      Authorization: `Bearer ${token}`
+    }
+  })
+  return res.data
+}
