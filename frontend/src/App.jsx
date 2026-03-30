@@ -88,7 +88,7 @@ function AuthPage({ onLogin, username, accessToken }) {
 
   return (
     <div className="app-generally" >
-      <h1>Bienvenidos a QuickMail</h1>
+      <h1 className='app-generally-h1'>Bienvenidos a QuickMail</h1>
 
       {view === 'login' ? (
         <div>
@@ -107,7 +107,7 @@ function AuthPage({ onLogin, username, accessToken }) {
       )}
 
       <footer className="app-footer">
-        <p>SOLID en UI: componentes con responsabilidad única, separación de servicios y lógica, fácil expansión.</p>
+        <p></p>
       </footer>
     </div>
   )

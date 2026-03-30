@@ -15,6 +15,10 @@
 body {
   margin: 0;
   padding: 0;
+  background-image: url('../images/R.jpg');
+  background-size:cover;
+  background-repeat: no-repeat;
+  background-position: center;
 }
 
 
@@ -22,10 +26,13 @@ body {
   max-width: 600px;
   margin: 0 auto;
   padding: 0;
-  min-height: 100vh;
   display: flex;
   flex-direction: column;
   justify-content: center;
+  box-shadow: 0 0 #000013 20px;
+  border-radius: 10px;
+  min-height: 100vh;
+
 }
 
 .app-container {
@@ -34,21 +41,22 @@ body {
   min-height: 100vh;
   margin: 0;
   padding: 0;
+/*  background-color: #0077ff;   Para revisar styles */
 }
 
 /* Auth page specific styles */
-.app-container > h1 {
-  text-align: center;
-  margin: 2rem auto;
-  padding: 0 1rem;
+
+.app-generally-h1{
+  color: var(--text-info);
   font-size: clamp(1.5rem, 4.5rem, 3rem);
-  color: var(--text-primary);
+  margin-bottom: 2rem;
+  text-align: center;
 }
 
 .app-footer {
   margin-top: 2rem;
   padding: 1rem;
   font-size: 12px;
-  color: #666;
+  color: var(--text-primary);
   text-align: center;
 }
