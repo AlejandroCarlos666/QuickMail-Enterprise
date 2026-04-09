@@ -201,12 +201,3 @@ Para más detalles sobre la implementación, consulta [`IMPLEMENTATION.md`](IMPL
 - Prevención de SQL injection con SQLAlchemy ORM
 - Prevención de XSS con escape automático de React
 
-## Próximas Mejoras
-
-- [ ] WebSockets para mensajería en tiempo real
-- [ ] Indicadores de lectura de mensajes
-- [ ] Indicadores de "escribiendo..."
-- [ ] Adjuntar archivos e imágenes
-- [ ] Chats grupales
-- [ ] Búsqueda de mensajes y usuarios
-- [ ] Notificaciones del navegador
